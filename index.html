@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aaron Thomas | Picture Book Author</title>
+<meta name="description" content="Aaron Thomas is a Los Angeles physician who writes funny, big-hearted picture books inspired by his Filipino-Indian kids.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Quicksand:wght@700&display=swap">
+<style>
+:root{--ink:#22234a;--night:#2c2f77;--red:#d23a1f;--green:#1c7446;--sun:#ffc93c;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:var(--paper);color:var(--ink);font:18px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Quicksand,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+svg,img{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid var(--sun);outline-offset:4px;box-shadow:0 0 0 3px var(--ink)}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(5vw,20px)}
+
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:20px}
+.logo{font:700 28px/1 Quicksand,sans-serif;text-decoration:none;padding-block:10px}
+nav{display:flex;gap:clamp(4px,2vw,24px)}
+nav a{font-weight:700;text-decoration:none;padding:10px 8px;min-height:44px;border-bottom:4px solid transparent}
+nav a:hover{border-color:var(--sun)}
+nav a[aria-current]{border-color:var(--red)}
+
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(16px,3vw,40px) clamp(56px,8vw,112px)}
+h1{font-size:clamp(50px,7.2vw,96px);letter-spacing:-.02em}
+.hero p{font-size:clamp(19px,1.8vw,23px);max-width:27em;margin-block:24px 32px}
+
+/* Buttons shaped like story objects */
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:56px;font:700 20px/1.1 Quicksand,sans-serif;text-decoration:none;transition:transform .15s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c)}
+.btn:hover{transform:rotate(-2deg) scale(1.03)}
+.tag{padding:16px 26px 14px 56px;color:var(--t,#fff);--c:var(--red)}
+.tag::before{clip-path:polygon(26px 0,100% 0,100% 100%,26px 100%,0 50%);-webkit-mask:radial-gradient(circle at 34px 50%,#0000 7px,#000 7.5px);mask:radial-gradient(circle at 34px 50%,#0000 7px,#000 7.5px)}
+.flag{padding:16px 46px 14px 26px;color:var(--ink);--c:var(--sun);margin-bottom:26px}
+.flag::before{clip-path:polygon(0 0,100% 0,calc(100% - 22px) 50%,100% 100%,0 100%)}
+.flag::after{content:"";position:absolute;left:0;top:-6px;width:6px;height:calc(100% + 32px);background:#fff;border-radius:3px}
+.scrap{padding:16px 28px 14px 58px;color:#4a2a0c;--c:#f6dfa8}
+.scrap::before{clip-path:polygon(0 8%,7% 0,16% 7%,27% 1%,39% 8%,52% 2%,64% 8%,77% 1%,88% 7%,100% 2%,98% 24%,100% 47%,97% 70%,100% 95%,88% 100%,76% 93%,63% 100%,50% 94%,37% 100%,25% 93%,12% 100%,1% 94%,3% 70%,0 48%,3% 26%)}
+.scrap::after{content:"";position:absolute;left:24px;top:50%;width:20px;height:20px;margin-top:-10px;background:linear-gradient(45deg,#0000 41%,#d23a1f 41% 59%,#0000 59%),linear-gradient(-45deg,#0000 41%,#d23a1f 41% 59%,#0000 59%)}
+.block{padding:16px 28px 18px;color:var(--ink);--c:#ffb3d1}
+.block::before{border-radius:8px;box-shadow:inset 0 -7px 0 #e883ac}
+.block::after{content:"";position:absolute;z-index:-1;left:12px;right:12px;top:-9px;height:10px;background:linear-gradient(90deg,#0000 20%,#ffb3d1 20% 80%,#0000 80%) 0 0/44px 100% round}
+.pill{padding:16px 28px 14px;color:#fff;--c:var(--night)}
+.pill::before{border-radius:99px}
+
+.desk h2,.bio h2{font-size:clamp(34px,4.2vw,54px)}
+.desk h2{margin-bottom:clamp(24px,3vw,40px)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.5vw,32px)}
+article{display:flex;flex-direction:column;color:#fff;border-radius:28px;overflow:hidden}
+.mart{background:var(--red)}.sea{background:#0c5f6e}.baby{background:#63399a}.fore{background:var(--green)}
+article div{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;align-items:flex-start;flex:1}
+article h3{font-size:clamp(28px,3.1vw,42px)}
+article p{font-size:20px;margin-block:14px 28px;max-width:24em}
+article .btn{margin-top:auto}
+.mart .tag{--c:#fff;--t:#a92a13}
+
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,5vw,72px);align-items:center;padding-block:clamp(36px,5vw,72px) clamp(48px,7vw,96px)}
+.intro h1{font-size:clamp(40px,5.4vw,72px)}
+.intro p{margin-bottom:16px;max-width:36em;font-size:clamp(18px,1.6vw,20px)}
+.story{color:#fff;padding-block:clamp(40px,6vw,88px)}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.story svg{border-radius:28px}
+.fore.story svg,.baby.story svg{order:1}
+.story h2{font-size:clamp(34px,4.2vw,54px)}
+.story p{font-size:clamp(18px,1.6vw,20px);max-width:32em;margin-block:14px 28px}
+.story .facts{font-weight:700;margin-bottom:0}
+
+.me{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:center;padding-block:clamp(32px,4vw,64px) clamp(56px,7vw,96px)}
+.me h1,.note h1{font-size:clamp(40px,5.4vw,72px)}
+.me figure{border:1px solid #e3e6f6;box-shadow:10px 12px 0 var(--sun)}
+.me p{font-size:clamp(18px,1.6vw,20px);margin-top:18px;max-width:36em}
+.me h2{font-size:28px;margin:34px 0 14px}
+ul{list-style:none;margin:0;padding:0}
+.creds{display:flex;flex-wrap:wrap;gap:10px}
+.creds li{background:var(--night);color:#fff;font-weight:700;border-radius:10px;padding:10px 16px}
+.quests{background:var(--sun);padding-block:clamp(48px,6vw,88px)}
+.quests h2{font-size:clamp(34px,4.2vw,54px)}
+.quests ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-block:32px 44px}
+.quests svg{width:120px;margin-bottom:16px}
+.quests h3{font-size:24px;margin-bottom:6px}
+.note{background:var(--night);color:#fff;padding-block:clamp(40px,6vw,88px)}
+.note .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.note .wrap>div>p{font-size:clamp(18px,1.6vw,20px);margin-block:22px 32px;max-width:30em}
+.note svg{max-width:420px}
+form{background:#fff;color:var(--ink);border-radius:24px;padding:clamp(22px,3vw,40px);display:grid;gap:18px;justify-items:start}
+form div{width:100%}
+label{display:block;font-weight:700;margin-bottom:6px}
+input,textarea{width:100%;font:inherit;font-size:17px;color:inherit;background:#fff;border:2px solid #7378a6;border-radius:12px;padding:12px 14px;min-height:50px;display:block}
+textarea{resize:vertical}
+input{text-overflow:ellipsis}
+::placeholder{color:#62668f;opacity:1}
+button{border:0;background:none;cursor:pointer}
+#f-status:not(:empty){background:#fff3cd;border-radius:12px;padding:12px 16px;width:100%}
+html[data-view] main{display:none}
+html[data-view=home] #home,html[data-view=stories] #stories,html[data-view=about] #about,html[data-view=contact] #contact{display:block}
+
+.bio h2{text-wrap:wrap;max-width:9.5em}
+.bio{background:var(--sun);margin-top:clamp(64px,9vw,128px);padding-block:clamp(48px,7vw,104px)}
+.bio .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+figure{margin:0;background:#fff;padding:14px 14px 0;transform:rotate(-3deg);max-width:400px;box-shadow:10px 12px 0 #d99f12}
+figcaption{padding:12px 4px 14px;font-weight:700;font-size:16px}
+.label{background:#fff;border-radius:20px;overflow:hidden}
+.label>div{padding:clamp(24px,3.6vw,48px)}
+.label .top{display:flex;align-items:center;justify-content:space-between;background:var(--night);color:#fff;padding-block:12px;font:700 34px/1 Quicksand,sans-serif}
+.top svg{width:120px}
+.label p{font-size:clamp(18px,1.7vw,21px);margin-block:18px 28px;max-width:34em}
+
+footer{background:var(--ink);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 32px;padding-block:32px}
+footer a{font-weight:700;padding-block:10px;text-underline-offset:4px}
+
+@media(max-width:760px){
+ header .wrap{flex-direction:column;align-items:stretch;padding-block:14px 6px}
+ .logo{font-size:26px;padding-block:6px}
+ nav{justify-content:space-between;margin-inline:-8px}
+ .hero,.cards,.bio .wrap,.intro,.story .wrap,.me,.quests ul,.note .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero{padding-top:36px}
+ .fore.story svg,.baby.story svg{order:0}
+ figure{width:min(78%,320px);margin-inline:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<g id="art-cart">
+    <path fill="#ffb59f" d="M0 0h600v340H0z"/>
+    <path fill="#fff" d="M54.5 0h54.5v40a27.3 20 0 0 1-54.5 0zM163.6 0h54.5v40a27.3 20 0 0 1-54.5 0zM272.7 0h54.5v40a27.3 20 0 0 1-54.5 0zM381.8 0h54.5v40a27.3 20 0 0 1-54.5 0zM490.9 0h54.5v40a27.3 20 0 0 1-54.5 0z"/><path fill="#d23a1f" d="M0.0 0h54.5v40a27.3 20 0 0 1-54.5 0zM109.1 0h54.5v40a27.3 20 0 0 1-54.5 0zM218.2 0h54.5v40a27.3 20 0 0 1-54.5 0zM327.3 0h54.5v40a27.3 20 0 0 1-54.5 0zM436.4 0h54.5v40a27.3 20 0 0 1-54.5 0zM545.5 0h54.5v40a27.3 20 0 0 1-54.5 0z"/>
+    <path fill="#f58a70" d="M0 300h600v40H0z"/><ellipse cx="312" cy="314" rx="150" ry="10" fill="#d23a1f" opacity=".45"/>
+    <g transform="rotate(-6 316 130)"><path fill="#e0a45e" d="M262 92h108v84H262z"/><path fill="#c5843f" d="M346 92h24v84h-24z"/><path fill="#f0c080" d="M254 78h124v22H254z"/><text x="304" y="140" font-family="Quicksand,sans-serif" font-weight="700" font-size="44" text-anchor="middle" fill="#22234a">?</text></g>
+    <path fill="#fff" d="M208 156h222l-26 88H232z"/><g stroke="#22234a" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M150 122h42l44 146h170"/><path d="M203 156h227l-26 88H229"/><path stroke-width="5" d="M264 158l12 84M320 158v84M376 158l-12 84M216 200h200"/></g>
+    <circle cx="256" cy="296" r="17" fill="#22234a"/><circle cx="256" cy="296" r="6" fill="#fff"/><circle cx="388" cy="296" r="17" fill="#22234a"/><circle cx="388" cy="296" r="6" fill="#fff"/>
+    <path fill="#22234a" d="M136 113h26v18h-26z"/></g>
+<g id="art-golf">
+    <path fill="#bfe6f5" d="M0 0h600v340H0z"/><g fill="#fff"><path d="M392 66a22 22 0 0 1 40-12a26 26 0 0 1 46 10a17 17 0 0 1 2 34h-84a16 16 0 0 1-4-32z"/></g>
+    <path fill="#7cc48d" d="M0 230Q150 150 330 214T600 190V340H0z"/><path fill="#46a266" d="M0 282Q170 226 340 262T600 244V340H0z"/>
+    <path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 15" d="M66 258Q112 60 180 238Q236 96 290 236Q338 134 384 240"/>
+    <g font-family="Quicksand,sans-serif" font-weight="700" font-size="84" text-anchor="middle" fill="#22234a"><text x="118" y="112">1</text><text x="232" y="130">2</text><text x="338" y="152">3</text></g>
+    <ellipse cx="498" cy="276" rx="66" ry="15" fill="#2e8a50"/><ellipse cx="498" cy="276" rx="17" ry="5" fill="#0f4c2d"/>
+    <path stroke="#fff" stroke-width="8" stroke-linecap="round" d="M498 274V112"/><path fill="#ffc93c" d="M494 110l-84 27 84 29z"/>
+    <circle cx="410" cy="258" r="19" fill="#fff"/><path fill="#d5dcee" d="M425 246A19 19 0 1 1 398 273A20 20 0 0 0 425 246Z"/></g>
+<g id="art-ship">
+ <path fill="#cdeaf4" d="M0 0h600v340H0z"/><circle cx="486" cy="112" r="46" fill="#ffc93c"/>
+ <g fill="#fff"><path d="M54 92a20 20 0 0 1 36-11a24 24 0 0 1 42 9a16 16 0 0 1 2 31H58a15 15 0 0 1-4-29z"/></g>
+ <path fill="#7cc7c9" d="M0 232q38-22 75 0t75 0t75 0t75 0t75 0t75 0t75 0t75 0V340H0z"/>
+ <path fill="none" stroke="#7d4a9c" stroke-width="22" stroke-linecap="round" d="M524 290Q500 236 530 210T540 170Q528 154 514 168"/><g fill="#c9a3dd"><circle cx="515" cy="250" r="5"/><circle cx="522" cy="226" r="4.500"/><circle cx="538" cy="203" r="4"/></g>
+ <path stroke="#6b3d17" stroke-width="10" stroke-linecap="round" d="M284 240V34"/>
+ <path fill="#22234a" d="M284 30l-74 6 14 21-14 23 74-4z"/><circle cx="254" cy="54" r="15" fill="#e0a45e"/><g fill="#6b3d17"><circle cx="249" cy="49" r="3"/><circle cx="260" cy="52" r="3"/><circle cx="252" cy="60" r="3"/></g>
+ <path fill="#f6dfa8" d="M206 92l22 5 20-6 26 5 24-6 26 6 20-5 25 6q14 48 0 98l-18-7-17 9-20-8-21 8-24-8-22 8-18-8-23 7q-12-52 0-104z"/>
+ <path fill="#e8c783" d="M349 92l20 5q14 48 0 98l-18-7q12-48-2-96z"/>
+ <path fill="none" stroke="#8d5a24" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 10" d="M224 172q14-44 42-26t44-20"/><path stroke="#d23a1f" stroke-width="8" stroke-linecap="round" d="M322 112l20 20M342 112l-20 20"/>
+ <path fill="#a65f2a" d="M146 222h54l10 16h150l14-34h58q-8 74-54 92H214q-54-18-68-74z"/><path fill="#8d4e20" d="M156 252h268q-14 32-46 44H214q-42-12-58-44z"/><g fill="#ffc93c"><circle cx="236" cy="262" r="8"/><circle cx="284" cy="262" r="8"/><circle cx="332" cy="262" r="8"/></g>
+ <path fill="#2f97a0" d="M0 284q38-22 75 0t75 0t75 0t75 0t75 0t75 0t75 0t75 0V340H0z"/><path fill="#1b7c87" d="M-30 314q38-18 75 0t75 0t75 0t75 0t75 0t75 0t75 0t75 0t75 0V340H-30z"/>
+</g>
+<g id="art-blocks">
+ <path fill="#e4d6f8" d="M0 0h600v340H0z"/>
+ <g fill="#b899e0" transform="translate(462 146) rotate(14)"><path d="M-50-30C-52-66-16-76 14-70C50-62 58-34 48-4C40 22 40 44 36 74C32 104-24 108-34 76C-42 46-48 6-50-30Z"/><circle cx="-46" cy="-88" r="25"/><circle cx="-8" cy="-104" r="17"/><circle cx="24" cy="-101" r="15"/><circle cx="50" cy="-89" r="13"/><circle cx="70" cy="-70" r="11"/></g>
+ <path fill="#c4a6ea" d="M0 286h600v54H0z"/>
+ <ellipse cx="516" cy="310" rx="72" ry="14" fill="#8fd3f4"/><ellipse cx="500" cy="306" rx="26" ry="4" fill="#d9f1fc"/>
+ <path fill="#8fd3f4" d="M176 0h44q-4 16-6 44a8 8 0 0 1-16 0q-2-24-6-30q-3 5-4 14a6 6 0 0 1-12 0z"/><path fill="#8fd3f4" d="M206 74q13 18 0 27q-13-9 0-27z"/>
+ <g fill="none" stroke="#63399a" stroke-width="6" stroke-linecap="round"><path d="M372 92q16 10 20 28M352 146q14 8 18 22M330 196q10 6 13 16"/></g>
+ <g transform="rotate(0 91.0 265.0)"><rect x="60" y="238" width="62" height="54" rx="6" fill="#2b7fc4"/><path fill="#1f629a" d="M112 238h4a6 6 0 0 1 6 6v42a6 6 0 0 1-6 6h-4z"/><text x="91.0" y="278" font-family="Quicksand,sans-serif" font-weight="700" font-size="37" text-anchor="middle" fill="#fff">A</text></g><g transform="rotate(0 91.0 211.0)"><rect x="60" y="184" width="62" height="54" rx="6" fill="#d23a1f"/><path fill="#a92a13" d="M112 184h4a6 6 0 0 1 6 6v42a6 6 0 0 1-6 6h-4z"/><text x="91.0" y="224" font-family="Quicksand,sans-serif" font-weight="700" font-size="37" text-anchor="middle" fill="#fff">B</text></g><g transform="rotate(0 91.0 157.0)"><rect x="60" y="130" width="62" height="54" rx="6" fill="#1c7446"/><path fill="#145633" d="M112 130h4a6 6 0 0 1 6 6v42a6 6 0 0 1-6 6h-4z"/><text x="91.0" y="170" font-family="Quicksand,sans-serif" font-weight="700" font-size="37" text-anchor="middle" fill="#fff">C</text></g><path fill="#e8a80f" d="M56 130l35-44 35 44z"/><g transform="rotate(0 178.0 272.0)"><rect x="130" y="252" width="96" height="40" rx="6" fill="#e8a80f"/><path fill="#c08808" d="M216 252h4a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6h-4z"/></g><g transform="rotate(0 265.0 265.0)"><rect x="234" y="238" width="62" height="54" rx="6" fill="#1c7446"/><path fill="#145633" d="M286 238h4a6 6 0 0 1 6 6v42a6 6 0 0 1-6 6h-4z"/><text x="265.0" y="278" font-family="Quicksand,sans-serif" font-weight="700" font-size="37" text-anchor="middle" fill="#fff">1</text></g><g transform="rotate(7 273.0 211.0)"><rect x="242" y="184" width="62" height="54" rx="6" fill="#e8a80f"/><path fill="#c08808" d="M294 184h4a6 6 0 0 1 6 6v42a6 6 0 0 1-6 6h-4z"/><text x="273.0" y="224" font-family="Quicksand,sans-serif" font-weight="700" font-size="37" text-anchor="middle" fill="#fff">2</text></g><g transform="rotate(17 293.0 157.0)"><rect x="262" y="130" width="62" height="54" rx="6" fill="#2b7fc4"/><path fill="#1f629a" d="M314 130h4a6 6 0 0 1 6 6v42a6 6 0 0 1-6 6h-4z"/><text x="293.0" y="170" font-family="Quicksand,sans-serif" font-weight="700" font-size="37" text-anchor="middle" fill="#fff">3</text></g><g transform="rotate(34 329.0 106.0)"><rect x="300" y="80" width="58" height="52" rx="6" fill="#d23a1f"/><path fill="#a92a13" d="M348 80h4a6 6 0 0 1 6 6v40a6 6 0 0 1-6 6h-4z"/><text x="329.0" y="118" font-family="Quicksand,sans-serif" font-weight="700" font-size="35" text-anchor="middle" fill="#fff">!</text></g><g transform="rotate(24 399.0 265.0)"><rect x="372" y="240" width="54" height="50" rx="6" fill="#2b7fc4"/><path fill="#1f629a" d="M416 240h4a6 6 0 0 1 6 6v38a6 6 0 0 1-6 6h-4z"/><text x="399.0" y="277" font-family="Quicksand,sans-serif" font-weight="700" font-size="34" text-anchor="middle" fill="#fff">?</text></g><path fill="#a92a13" d="M432 292l22-40 26 40z"/>
+</g>
+</defs></svg>
+<header><div class="wrap">
+ <a class="logo" href="#top">Aaron Thomas</a>
+ <nav aria-label="Main"><a href="#top" aria-current="page">Home</a><a href="#stories">Stories</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="home">
+<section class="wrap hero">
+ <div>
+  <h1>Aaron Thomas</h1>
+  <p>Physician by day, picture book writer by night. I write funny, big-hearted stories inspired by my Filipino-Indian kids.</p>
+  <a class="btn tag" href="#stories">Peek at the Stories →</a>
+ </div>
+ <svg viewBox="0 0 640 560" role="img" aria-label="A writing desk at night with a lamp, a stack of books, a stethoscope and a golf ball">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#23265f"/><stop offset="1" stop-color="#4a4fb0"/></linearGradient>
+   <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe9a3" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9a3" stop-opacity=".12"/></linearGradient>
+   <clipPath id="room"><path d="M44 30Q320 4 604 24Q632 280 612 540Q320 556 26 538Q10 280 44 30Z"/></clipPath>
+   <clipPath id="ballc"><circle cx="560" cy="396" r="27"/></clipPath>
+  </defs>
+  <g clip-path="url(#room)">
+   <path fill="url(#sky)" d="M0 0h640v560H0z"/>
+   <circle cx="150" cy="130" r="58" fill="#ffe9a3"/><circle cx="132" cy="114" r="11" fill="#f3d377"/><circle cx="168" cy="146" r="15" fill="#f3d377"/><circle cx="166" cy="102" r="6" fill="#f3d377"/>
+   <g fill="#fff"><path d="M290 70l4 11 11 4-11 4-4 11-4-11-11-4 11-4zM70 240l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM250 190l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM566 92l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><circle cx="224" cy="60" r="3"/><circle cx="330" cy="150" r="3"/><circle cx="560" cy="210" r="3"/><circle cx="52" cy="180" r="3"/></g>
+   <path fill="#3a3e93" d="M0 370Q90 300 200 350T420 330T640 350V470H0z"/>
+   <path fill="url(#beam)" d="M372 206L488 236L520 424H232Z"/>
+   <path fill="#c97b3c" d="M0 422h640v26H0z"/><path fill="#a65f2a" d="M0 448h640v112H0z"/><path fill="#8d4e20" d="M0 448h640v10H0z"/>
+   <path fill="#8d4e20" d="M210 492h220v44H210z"/><circle cx="320" cy="514" r="8" fill="#ffc93c"/>
+   <!-- books -->
+   <g><path fill="#1c7446" d="M54 388h170v34H54z"/><path fill="#fff" d="M208 394h16v22h-16z"/><path fill="#145633" d="M54 412h154v10H54z"/>
+   <path fill="#ffc93c" d="M72 356h150v32H72z"/><path fill="#fff" d="M72 362h14v20H72z"/><path fill="#dda51c" d="M86 379h136v9H86z"/>
+   <path fill="#d23a1f" d="M48 322h156v34H48z"/><path fill="#fff" d="M188 328h16v22h-16z"/><path fill="#a92a13" d="M48 346h140v10H48z"/></g>
+   <!-- stethoscope draped over books -->
+   <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="#17183c" stroke-width="9" d="M92 282Q88 316 116 324Q146 316 142 282M116 324Q118 344 150 338Q232 322 238 372Q240 398 262 404"/><path stroke="#cfd6ea" stroke-width="6" d="M92 282q-2-12 8-16M142 282q2-12-8-16"/></g>
+   <circle cx="272" cy="406" r="17" fill="#cfd6ea"/><circle cx="272" cy="406" r="9" fill="#8e99bd"/>
+   <!-- lamp -->
+   <path fill="#a92a13" d="M418 408h104q8 0 8 14H410q0-14 8-14z"/>
+   <path fill="none" stroke="#d23a1f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" d="M470 410L520 276L444 184"/><circle cx="520" cy="276" r="11" fill="#ffc93c"/>
+   <ellipse cx="430" cy="221" rx="60" ry="14" transform="rotate(14.5 430 221)" fill="#fff3c4"/>
+   <path fill="#d23a1f" d="M372 206Q390 148 446 162Q498 176 488 236Q430 206 372 206Z"/><path fill="#a92a13" d="M446 162Q498 176 488 236Q472 226 456 221Q466 186 446 162Z"/>
+   <!-- manuscript and pencil -->
+   <path fill="#dfe3f3" d="M306 420l22-34h92l-10 34z"/><path fill="#fff" d="M298 418l22-36h92l-14 36z"/><path stroke="#9aa3c7" stroke-width="3" stroke-linecap="round" d="M334 392h62M328 401h62M322 410h40"/>
+   <path stroke="#ffc93c" stroke-width="8" d="M374 408l46-52"/><path stroke="#f08a7a" stroke-width="8" d="M420 356l7-8"/><path fill="#22234a" d="M371 405l-6 13 12-7z"/>
+   <!-- golf ball on tee -->
+   <ellipse cx="566" cy="424" rx="30" ry="5" fill="#8d4e20" opacity=".6"/><circle cx="560" cy="396" r="27" fill="#fff"/><g clip-path="url(#ballc)"><path fill="#d5dcee" d="M580 372A30 30 0 0 1 540 418L560 430L596 410z"/><g fill="#c3cae2"><circle cx="548" cy="386" r="2.6"/><circle cx="560" cy="382" r="2.6"/><circle cx="572" cy="387" r="2.6"/><circle cx="543" cy="397" r="2.6"/><circle cx="555" cy="394" r="2.6"/><circle cx="567" cy="398" r="2.6"/><circle cx="550" cy="406" r="2.6"/><circle cx="562" cy="409" r="2.6"/><circle cx="578" cy="400" r="2.6"/></g></g>
+  </g>
+ </svg>
+</section>
+
+<section class="wrap desk">
+ <h2>Currently on My Desk</h2>
+ <div class="cards">
+  <article class="mart">
+   <svg viewBox="0 0 600 340" role="img" aria-label="A shopping cart with a mystery box under a supermarket awning"><use href="#art-cart"/></svg>
+   <div><h3>Welcome to Mom-Mart!</h3><p>One kid is fed up with “no,” so he’s shopping for a new mom.</p><a class="btn tag" href="#mom-mart" aria-label="Take a Peek → Welcome to Mom-Mart!">Take a Peek →</a></div>
+  </article>
+  <article class="fore">
+   <svg viewBox="0 0 600 340" role="img" aria-label="A golf ball bouncing past the numbers one, two and three toward a flag"><use href="#art-golf"/></svg>
+   <div><h3>One, Two, Three, FORE!</h3><p>Count from one to ten on a lively round of golf.</p><a class="btn flag" href="#fore" aria-label="Take a Peek → One, Two, Three, FORE!">Take a Peek →</a></div>
+  </article>
+  <article class="sea">
+   <svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A pirate ship whose sail is a torn treasure map, flying a cookie flag"><use href="#art-ship"/></svg>
+   <div><h3>Captain Cookie’s Lost Words</h3><p>One pirate. One torn map. Plenty of bumpy words.</p><a class="btn scrap" href="#cookie" aria-label="Take a Peek → Captain Cookie’s Lost Words">Take a Peek →</a></div>
+  </article>
+  <article class="baby">
+   <svg viewBox="0 0 600 340" role="img" aria-label="A toy block city toppling under a giant baby footprint, beside a puddle of drool"><use href="#art-blocks"/></svg>
+   <div><h3>Baby Monster</h3><p>She’s small. She’s sticky. And she’s coming for big brother’s block city.</p><a class="btn block" href="#baby-monster" aria-label="Take a Peek → Baby Monster">Take a Peek →</a></div>
+  </article>
+ </div>
+</section>
+
+<section class="bio"><div class="wrap">
+ <figure>
+  <img src="aaron-thomas.jpg" width="430" height="454" alt="Aaron Thomas smiling in front of a leafy green hedge">
+  <figcaption>Aaron Thomas</figcaption>
+ </figure>
+ <div class="label">
+  <div class="top"><span aria-hidden="true">Rx</span><svg viewBox="0 0 120 34" aria-hidden="true"><path fill="#fff" d="M0 0h5v34H0zM9 0h2v34H9zM15 0h7v34h-7zM26 0h3v34h-3zM33 0h2v34h-2zM40 0h8v34h-8zM52 0h3v34h-3zM60 0h2v34h-2zM66 0h6v34h-6zM76 0h2v34h-2zM82 0h4v34h-4zM91 0h8v34h-8zM103 0h2v34h-2zM109 0h3v34h-3zM115 0h5v34h-5z"/></svg></div>
+  <div><h2>The Doctor Is&nbsp;In (and&nbsp;Writing)</h2>
+  <p>Pull up a beanbag! I’m a Los Angeles dad, doctor, and SCBWI member who believes the best picture books make kids and grown-ups laugh at the same time.</p>
+  <a class="btn pill" href="#about">More About Aaron →</a></div>
+ </div>
+</div></section>
+</main>
+
+<main id="stories">
+<section class="wrap intro">
+ <h1>Currently on My Desk</h1>
+ <div>
+  <p>I’m seeking representation for a growing collection of playful, heartfelt picture books that put Asian American kids right where they belong: front and center. I’m an author only, and I’d be thrilled to be paired with an illustrator.</p>
+  <p>Full manuscripts are available to agents and editors.</p>
+ </div>
+</section>
+<section class="story mart" id="mom-mart"><div class="wrap">
+ <svg viewBox="0 0 600 340" role="img" aria-label="A shopping cart with a mystery box under a supermarket awning"><use href="#art-cart"/></svg>
+ <div><h2>Welcome to Mom-Mart!</h2><p class="facts">Picture book • Ages 3–7</p>
+ <p>Fed up with hearing “no,” one determined kid heads to Mom-Mart to shop for a replacement. There’s Nice Mom. There’s Chill Mom. But is any of them the right fit?</p>
+ <a class="btn tag" href="#contact" data-subject="Manuscript request: Welcome to Mom-Mart!">Request a Manuscript</a></div>
+</div></section>
+<section class="story fore" id="fore"><div class="wrap">
+ <svg viewBox="0 0 600 340" role="img" aria-label="A golf ball bouncing past the numbers one, two and three toward a flag"><use href="#art-golf"/></svg>
+ <div><h2>One, Two, Three, FORE!</h2><p class="facts">Picture book • Ages 2–5</p>
+ <p>Tee up with a young Filipino-Indian boy as he counts from one to ten over a lively round of golf. This bouncy concept book pairs early learning with joyful Asian representation on the green.</p>
+ <a class="btn flag" href="#contact" data-subject="Manuscript request: One, Two, Three, FORE!">Request a Manuscript</a></div>
+</div></section>
+<section class="story sea" id="cookie"><div class="wrap">
+ <svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A pirate ship whose sail is a torn treasure map, flying a cookie flag"><use href="#art-ship"/></svg>
+ <div><h2>Captain Cookie’s Lost Words</h2><p class="facts">Picture book • Ages 4–8</p>
+ <p>Captain Cookie is an Indian American girl who stutters, and she dreams of being the best pirate on the ocean. But when her words come out bumpy and sticky, nobody takes her seriously. So she grabs a torn treasure map and sets sail past sirens and sea monsters, bumpy words and all. What will she find where X marks the spot?</p>
+ <a class="btn scrap" href="#contact" data-subject="Manuscript request: Captain Cookie’s Lost Words">Request a Manuscript</a></div>
+</div></section>
+<section class="story baby" id="baby-monster"><div class="wrap">
+ <svg viewBox="0 0 600 340" role="img" aria-label="A toy block city toppling under a giant baby footprint, beside a puddle of drool"><use href="#art-blocks"/></svg>
+ <div><h2>Baby Monster</h2><p class="facts">Picture book • Ages 2–4</p>
+ <p>Big brother has built the ultimate block city. Then a tiny, giggling monster stomps onto the scene. Skyscrapers topple. Drool puddles spread. And what is that <em>smell</em>? It’ll take a lot of patience to survive this monster, especially since she lives here now.</p>
+ <a class="btn block" href="#contact" data-subject="Manuscript request: Baby Monster">Request a Manuscript</a></div>
+</div></section>
+</main>
+
+<main id="about">
+<section class="wrap me">
+ <figure>
+  <img src="aaron-thomas.jpg" width="430" height="454" alt="Aaron Thomas smiling in front of a leafy green hedge">
+  <figcaption>Aaron Thomas</figcaption>
+ </figure>
+ <div>
+  <h1>About Aaron</h1>
+  <p>By day, Aaron Thomas is a physician in Los Angeles. By night (and naptime), he writes picture books inspired by his toughest critics: his own Filipino-Indian kids.</p>
+  <p>Aaron writes warm, funny stories that make families laugh together and put Asian characters at the heart of the fun.</p>
+  <h2>The Serious Stuff</h2>
+  <ul class="creds"><li>MD, Northwestern University</li><li>Published medical author</li><li>SCBWI member</li></ul>
+ </div>
+</section>
+<section class="quests"><div class="wrap">
+ <h2>Side Quests</h2>
+ <ul>
+  <li><svg viewBox="0 0 120 100" aria-hidden="true"><path fill="#a92a13" d="M8 22h104v66H8z"/><path fill="#fff" d="M14 16q26-8 46 6v60q-20-14-46-6zM106 16q-26-8-46 6v60q20-14 46-6z"/><path fill="#dfe3f3" d="M60 22q8-6 18-8v60q-10 2-18 8z"/><path stroke="#9aa3c7" stroke-width="4" stroke-linecap="round" d="M24 32q14-3 26 3M24 46q14-3 26 3M24 60q10-2 18 1M84 32q6-1 12 0M84 46q6-1 12 0"/></svg>
+   <h3>On repeat at bedtime</h3><p><i>I Want My Hat Back</i> by Jon Klassen</p></li>
+  <li><svg viewBox="0 0 120 100" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" d="M44 26q-8-8 0-18M62 26q-8-8 0-18"/><path fill="none" stroke="#1c7446" stroke-width="9" d="M82 46h10a13 13 0 0 1 0 28H80"/><path fill="#1c7446" d="M20 34h66v34q0 22-22 22H42q-22 0-22-22z"/><path fill="#145633" d="M70 34h16v34q0 22-22 22h-8q14-4 14-24z"/><ellipse cx="53" cy="35" rx="33" ry="7" fill="#e0a45e"/></svg>
+   <h3>Writing fuel</h3><p>Vanilla chai latte</p></li>
+  <li><svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="84" rx="52" ry="12" fill="#1c7446"/><ellipse cx="74" cy="83" rx="11" ry="3.5" fill="#0f4c2d"/><path stroke="#fff" stroke-width="6" stroke-linecap="round" d="M74 82V10"/><path fill="#d23a1f" d="M71 8L22 24l49 17z"/><circle cx="38" cy="74" r="11" fill="#fff"/></svg>
+   <h3>When not writing</h3><p>On the golf course or at the playground</p></li>
+ </ul>
+ <a class="btn tag" href="#stories">Peek at the Stories →</a>
+</div></section>
+</main>
+
+<main id="contact">
+<section class="note"><div class="wrap">
+ <div>
+  <h1>Send a Note</h1>
+  <p>Agents and editors: I’d love to share a full manuscript. Fellow writers and illustrators: I’m always happy to talk picture books.</p>
+  <svg viewBox="0 0 420 230" role="img" aria-label="A flying letter closed with a red heart seal">
+   <path fill="none" stroke="#8f94dd" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14" d="M8 206Q70 214 92 168T168 128"/>
+   <g transform="rotate(-9 280 116)"><path fill="#c3cae2" d="M172 56h228v136H172z"/><path fill="#fff" d="M164 46h228v136H164z"/><path fill="#e6e9f7" d="M164 182l88-76h52l88 76z"/><path fill="#fff" stroke="#c3cae2" stroke-width="4" stroke-linejoin="round" d="M164 46h228l-114 82z"/><circle cx="278" cy="118" r="21" fill="#d23a1f"/><path fill="#fff" d="M278 130l-10-10a6.500 6.500 0 0 1 10-8a6.500 6.500 0 0 1 10 8z"/></g>
+   <g fill="#ffc93c"><path d="M60 60l5 14 14 5-14 5-5 14-5-14-14-5 14-5zM138 24l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></g>
+  </svg>
+ </div>
+ <form id="note-form">
+  <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" placeholder="Your name (or pen name)" required></div>
+  <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="Where should I reply?" required></div>
+  <div><label for="f-subject">Subject</label><input id="f-subject" name="subject" placeholder="Manuscript request, picture book chat, golf tips..."></div>
+  <div><label for="f-message">Message</label><textarea id="f-message" name="message" rows="6" placeholder="Tell me what’s on your mind!" required></textarea></div>
+  <div hidden><label for="f-website">Leave this empty</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+  <button class="btn pill">Send Message</button>
+  <p id="f-status" role="status"></p>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p>© 2027 Aaron Thomas • Written after bedtime negotiations.</p><a href="#top" id="up">Back to the Beginning ↑</a></div></footer>
+<script>
+{
+ // Four views share this page: Home, Stories, About, Contact. The hash picks one.
+ const root=document.documentElement,$=i=>document.getElementById(i);
+ const views={stories:'stories','mom-mart':'stories',fore:'stories',cookie:'stories','baby-monster':'stories',about:'about',contact:'contact'};
+ const show=()=>{
+  const id=location.hash.slice(1),view=views[id]||'home';
+  root.dataset.view=view;
+  for(const a of document.querySelectorAll('nav a'))a.getAttribute('href')===(view==='home'?'#top':'#'+view)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  if(id!=='stories'&&views[id]==='stories')$(id).scrollIntoView({behavior:'instant'});
+  else scrollTo({top:0,behavior:'instant'});
+ };
+ $('up').onclick=e=>{e.preventDefault();scrollTo({top:0})};
+ // "Request a Manuscript" fills in the subject, unless the visitor already wrote one.
+ let filled='';
+ for(const a of document.querySelectorAll('[data-subject]'))a.addEventListener('click',()=>{const f=$('f-subject');if(!f.value||f.value===filled)f.value=filled=a.dataset.subject});
+ // Contact form. FORM_URL is the web address of contact-form-script.gs once it is deployed.
+ const FORM_URL='',form=$('note-form'),say=t=>$('f-status').textContent=t;
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!FORM_URL)return say('This is a design draft, so your message was not sent. The form still needs to be connected to an inbox.');
+  const b=form.querySelector('button');if(b.disabled)return;
+  b.disabled=true;say('Sending…');
+  try{
+   const res=await fetch(FORM_URL,{method:'POST',body:new URLSearchParams(new FormData(form))});
+   if(!(await res.json()).ok)throw 0;
+   form.reset();filled='';say('Message received! Thanks for reaching out—I’ll get back to you soon.');
+  }catch{say('Sorry, that didn’t go through. Your message is still here, so please try again in a minute.')}
+  b.disabled=false;
+ });
+ addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
