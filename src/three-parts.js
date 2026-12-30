@@ -1,0 +1,4 @@
+// Only the parts of three.js the desk scene uses. "npm run vendor" turns this into public/vendor/three.min.js.
+export { WebGLRenderer, PCFShadowMap, NeutralToneMapping, Scene, PMREMGenerator, PerspectiveCamera, Mesh, Group, MeshStandardMaterial, MeshBasicMaterial, ShaderMaterial, SpriteMaterial, PointsMaterial, Sprite, Points, Vector2, Vector3, Vector4, Color, Box3, Raycaster, CylinderGeometry, SphereGeometry, ConeGeometry, PlaneGeometry, TubeGeometry, LatheGeometry, ShapeGeometry, ExtrudeGeometry, BufferGeometry, BufferAttribute, CatmullRomCurve3, Shape, CanvasTexture, RepeatWrapping, SRGBColorSpace, HemisphereLight, DirectionalLight, SpotLight, PointLight, DoubleSide, AdditiveBlending } from 'three';
+export { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+export { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';

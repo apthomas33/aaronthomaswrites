@@ -3,9 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "deploy": "cf deploy ./public"
+    "deploy": "cf deploy ./public",
+    "vendor": "esbuild src/three-parts.js --bundle --minify --format=esm --target=es2021 --legal-comments=inline --outfile=public/vendor/three.min.js"
   },
   "devDependencies": {
-    "cf": "^1.4.0"
+    "cf": "^1.4.0",
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
   }
 }
