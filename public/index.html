@@ -40,8 +40,8 @@ h1{font-size:clamp(50px,7.2vw,96px);letter-spacing:-.02em}
 .btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:56px;font:700 20px/1.1 Quicksand,sans-serif;text-decoration:none;transition:transform .15s}
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c)}
 .btn:hover{transform:translateY(-2px)}
-.tag{padding:16px 26px 14px 56px;color:var(--t,#fff);--c:var(--red)}
-.tag::before{clip-path:polygon(26px 0,100% 0,100% 100%,26px 100%,0 50%);-webkit-mask:radial-gradient(circle at 34px 50%,#0000 7px,#000 7.5px);mask:radial-gradient(circle at 34px 50%,#0000 7px,#000 7.5px)}
+.tag{padding:16px 50px 14px 28px;color:var(--t,#fff);--c:var(--red)}
+.tag::before{border-radius:8px 0 0 8px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%)}
 .flag{padding:16px 46px 14px 26px;color:var(--ink);--c:var(--sun);margin-bottom:26px}
 .flag::before{clip-path:polygon(0 0,100% 0,calc(100% - 22px) 50%,100% 100%,0 100%)}
 .flag::after{content:"";position:absolute;left:0;top:-6px;width:6px;height:calc(100% + 32px);background:#fff;border-radius:3px}
@@ -135,6 +135,7 @@ footer a{font-weight:700;padding-block:10px;text-underline-offset:4px}
  .fore.story svg,.baby.story svg{order:0}
  figure{width:min(78%,320px);margin-inline:auto}
 }
+@media(max-width:359px){.tag{padding-inline:20px 38px;font-size:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,nav a{transition:none}.btn:hover{transform:none}}
 </style>
 </head>
