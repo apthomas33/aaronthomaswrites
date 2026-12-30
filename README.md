@@ -1,9 +1,17 @@
 # aaronthomaswrites
 
-Website for picture book author Aaron Thomas.
+Website for picture book author Aaron Thomas, hosted on Cloudflare.
 
-- `index.html`: the whole site (Home, Stories, About, Contact)
-- `aaron-thomas.jpg`: headshot
+- `public/`: everything visitors can see (the site, headshot and error page)
 - `contact-form-script.gs`: Google Apps Script that emails contact form messages to the author
+- `cloudflare.config.ts`: Cloudflare settings
 
-The contact form is not connected yet. After deploying the script, put its web app URL in `FORM_URL` in `index.html`.
+## Cloudflare build settings
+
+- Production branch: `main`
+- Build command: leave empty
+- Deploy command: `npx cf deploy ./public`
+
+## Contact form
+
+The form is not connected yet. After deploying the script, put its web app URL in `FORM_URL` in `public/index.html`.

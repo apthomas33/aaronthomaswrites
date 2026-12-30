@@ -357,7 +357,7 @@ footer a{font-weight:700;padding-block:10px;text-underline-offset:4px}
  const FORM_URL='',form=$('note-form'),say=t=>$('f-status').textContent=t;
  form.addEventListener('submit',async e=>{
   e.preventDefault();
-  if(!FORM_URL)return say('This is a design draft, so your message was not sent. The form still needs to be connected to an inbox.');
+  if(!FORM_URL)return say('The contact form isn’t ready yet, so your message was not sent. Please check back soon.');
   const b=form.querySelector('button');if(b.disabled)return;
   b.disabled=true;say('Sending…');
   try{
