@@ -359,7 +359,7 @@ footer a{font-weight:700;padding-block:10px;text-underline-offset:4px}
  let filled='';
  for(const a of document.querySelectorAll('[data-subject]'))a.addEventListener('click',()=>{const f=$('f-subject');if(!f.value||f.value===filled)f.value=filled=a.dataset.subject});
  // Contact form. FORM_URL is the web address of contact-form-script.gs once it is deployed.
- const FORM_URL='',form=$('note-form'),say=t=>$('f-status').textContent=t;
+ const FORM_URL='https://script.google.com/macros/s/AKfycbwRZJW6SVcq_vV5VmOLtxk6-fkAEN7_Mz4kH4_HCi_T4l1TlzdQxTc44y2O8LSnHs4z/exec',form=$('note-form'),say=t=>$('f-status').textContent=t;
  form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(!FORM_URL)return say('The contact form isn’t ready yet, so your message was not sent. Please check back soon.');
